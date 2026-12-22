@@ -50,6 +50,7 @@ func (r *Registry) registerWrite() {
 	}, false, r.checkAction(r.client.ResumeCheck))
 
 	AddWrite(r, &mcp.Tool{
+		Meta: requireApproval(),
 		Name: "healthchecks_delete_check",
 		Description: "Permanently delete a check, along with its history and ping URL. This can't be undone, so " +
 			"confirm with the user first. To stop alerts temporarily, use healthchecks_pause_check.",

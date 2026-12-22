@@ -19,6 +19,14 @@ func Register(s *mcp.Server, client *healthchecks.Client, allowWrites bool) {
 	r.registerWrite()
 }
 
+// requireApproval makes Claude Code ask the user before every call, even if they allowed the tool.
+// DestructiveHint is only informational, so it can't be relied on for this.
+//
+// See https://code.claude.com/docs/en/mcp#require-approval-for-a-specific-tool.
+func requireApproval() mcp.Meta {
+	return mcp.Meta{"anthropic/requiresUserInteraction": true}
+}
+
 // AddRead registers a tool that only reads data.
 func AddRead[In, Out any](r *Registry, t *mcp.Tool, h mcp.ToolHandlerFor[In, Out]) {
 	t.Annotations = &mcp.ToolAnnotations{

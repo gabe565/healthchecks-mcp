@@ -69,6 +69,10 @@ func TestRegister(t *testing.T) {
 	assert.Len(t, all, 13)
 	assert.True(t, *all["healthchecks_delete_check"].Annotations.DestructiveHint)
 	assert.False(t, all["healthchecks_delete_check"].Annotations.ReadOnlyHint)
+	for name, tool := range all {
+		want := name == "healthchecks_delete_check"
+		assert.Equal(t, want, tool.Meta["anthropic/requiresUserInteraction"] == true, name)
+	}
 }
 
 func TestListChecks(t *testing.T) {
