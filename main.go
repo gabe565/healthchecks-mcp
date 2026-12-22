@@ -50,5 +50,9 @@ func run() error {
 		return err
 	}
 
-	return server.Run(ctx, &conf, server.New(&conf, client, version))
+	s, err := server.New(&conf, client, version)
+	if err != nil {
+		return err
+	}
+	return server.Run(ctx, &conf, s)
 }

@@ -52,6 +52,7 @@ The server is configured with environment variables. See [envs.md](envs.md) for 
 
 - For a self-hosted instance, set `HEALTHCHECKS_URL`.
 - Tools that change data are hidden unless `ALLOW_WRITES=true`.
+- To hide specific tools, set `DENY_TOOLS` to a comma-separated list, e.g. `DENY_TOOLS=healthchecks_delete_check`.
 - Claude Code always asks before deleting a check, even if you allowed the tool. Other clients may not.
 
 ## Tools

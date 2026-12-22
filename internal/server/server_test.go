@@ -16,7 +16,9 @@ func TestHandler(t *testing.T) {
 	conf := &config.Config{HTTPToken: "secret"}
 	client, err := healthchecks.New("https://example.com", "key")
 	require.NoError(t, err)
-	h := newHandler(conf, New(conf, client, "test"))
+	s, err := New(conf, client, "test")
+	require.NoError(t, err)
+	h := newHandler(conf, s)
 
 	const mcpPath = "/mcp"
 	tests := []struct {

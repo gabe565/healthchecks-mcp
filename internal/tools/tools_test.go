@@ -19,7 +19,7 @@ const (
 )
 
 // newSession connects an MCP client to the tools, with h acting as the Healthchecks API.
-func newSession(t *testing.T, allowWrites bool, h http.HandlerFunc) *mcp.ClientSession {
+func newSession(t *testing.T, allowWrites bool, h http.HandlerFunc, denied ...string) *mcp.ClientSession {
 	t.Helper()
 	api := httptest.NewServer(h)
 	t.Cleanup(api.Close)
@@ -27,7 +27,7 @@ func newSession(t *testing.T, allowWrites bool, h http.HandlerFunc) *mcp.ClientS
 	require.NoError(t, err)
 
 	s := mcp.NewServer(&mcp.Implementation{Name: "test"}, nil)
-	Register(s, client, allowWrites)
+	require.NoError(t, Register(s, client, allowWrites, denied))
 
 	serverTransport, clientTransport := mcp.NewInMemoryTransports()
 	_, err = s.Connect(t.Context(), serverTransport, nil)
@@ -49,8 +49,9 @@ func call(t *testing.T, s *mcp.ClientSession, name, args string) (string, bool) 
 }
 
 func TestRegister(t *testing.T) {
-	list := func(allowWrites bool) map[string]*mcp.Tool {
-		res, err := newSession(t, allowWrites, nil).ListTools(t.Context(), nil)
+	const deleteTool = "healthchecks_delete_check"
+	list := func(allowWrites bool, denied ...string) map[string]*mcp.Tool {
+		res, err := newSession(t, allowWrites, nil, denied...).ListTools(t.Context(), nil)
 		require.NoError(t, err)
 		tools := make(map[string]*mcp.Tool, len(res.Tools))
 		for _, tool := range res.Tools {
@@ -67,12 +68,22 @@ func TestRegister(t *testing.T) {
 
 	all := list(true)
 	assert.Len(t, all, 13)
-	assert.True(t, *all["healthchecks_delete_check"].Annotations.DestructiveHint)
-	assert.False(t, all["healthchecks_delete_check"].Annotations.ReadOnlyHint)
+	assert.True(t, *all[deleteTool].Annotations.DestructiveHint)
+	assert.False(t, all[deleteTool].Annotations.ReadOnlyHint)
 	for name, tool := range all {
-		want := name == "healthchecks_delete_check"
+		want := name == deleteTool
 		assert.Equal(t, want, tool.Meta["anthropic/requiresUserInteraction"] == true, name)
 	}
+
+	denied := list(true, " "+deleteTool, "healthchecks_get_status", "")
+	assert.Len(t, denied, len(all)-2)
+	assert.NotContains(t, denied, deleteTool)
+	assert.Len(t, list(false, deleteTool), len(readOnly), "denying a disabled write tool is allowed")
+
+	client, err := healthchecks.New("https://example.com", "key")
+	require.NoError(t, err)
+	err = Register(mcp.NewServer(&mcp.Implementation{}, nil), client, true, []string{"delete_chek"})
+	require.ErrorIs(t, err, ErrUnknownTool)
 }
 
 func TestListChecks(t *testing.T) {
