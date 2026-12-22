@@ -32,6 +32,22 @@ func TestNew_invalidURL(t *testing.T) {
 	}
 }
 
+func TestNew_baseURL(t *testing.T) {
+	const host = "https://example.com"
+	tests := []struct{ path, wantPrefix string }{
+		{"", ""},
+		{"/", ""},
+		{"/api/v3/", ""},
+		{"/sub/api/v1", "/sub"},
+		{"/api/v3/hc", "/api/v3/hc"},
+	}
+	for _, tt := range tests {
+		c, err := New(host+tt.path, "key")
+		require.NoError(t, err)
+		assert.Equal(t, host+tt.wantPrefix+"/api/v3", c.baseURL.String(), tt.path)
+	}
+}
+
 func TestClient_ListChecks(t *testing.T) {
 	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
 		assert.Equal(t, "/sub/api/v3/checks/", r.URL.Path)

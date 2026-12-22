@@ -45,6 +45,12 @@ func New(baseURL, apiKey string, opts ...Option) (*Client, error) {
 		return nil, fmt.Errorf("%w: %q", ErrInvalidURL, baseURL)
 	}
 
+	// Accept a URL copied from the API docs.
+	u.Path = strings.TrimRight(u.Path, "/")
+	for _, suffix := range []string{"/api/v1", "/api/v2", "/api/v3"} {
+		u.Path = strings.TrimSuffix(u.Path, suffix)
+	}
+
 	c := &Client{
 		baseURL: u.JoinPath("api/v3"),
 		apiKey:  apiKey,
