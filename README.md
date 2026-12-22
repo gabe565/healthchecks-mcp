@@ -51,7 +51,7 @@ go build
 The server is configured with environment variables. See [envs.md](envs.md) for the full list.
 
 - For a self-hosted instance, set `HEALTHCHECKS_URL`.
-- Tools that change data are hidden unless `ALLOW_WRITES=true`.
+- Tools that change data are enabled by default. To hide them, set `ALLOW_WRITES=false`.
 - To hide specific tools, set `DENY_TOOLS` to a comma-separated list, e.g. `DENY_TOOLS=delete_check`.
 - Claude Code always asks before deleting a check, even if you allowed the tool. Other clients may not.
 
@@ -69,7 +69,7 @@ The server is configured with environment variables. See [envs.md](envs.md) for 
 | `get_instance_status` | Check that the Healthchecks instance is up.   | Yes               |
 | `get_key_info`        | Show the instance, API key and access level.  | Yes               |
 
-With `ALLOW_WRITES=true` and a read-write API key:
+These tools need a read-write API key, and are hidden when `ALLOW_WRITES=false`:
 
 | Tool           | Description                                 |
 |----------------|---------------------------------------------|

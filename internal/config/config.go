@@ -18,7 +18,7 @@ type Config struct {
 	APIKeyFile string `env:"HEALTHCHECKS_API_KEY_FILE,file"`
 
 	// Expose tools that create, change or delete checks. Needs a read-write API key.
-	AllowWrites bool `env:"ALLOW_WRITES" envDefault:"false"`
+	AllowWrites bool `env:"ALLOW_WRITES" envDefault:"true"`
 	// Tools to hide, e.g. delete_check. The server won't start if a name is unknown.
 	DenyTools []string `env:"DENY_TOOLS"`
 

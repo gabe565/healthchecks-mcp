@@ -57,7 +57,7 @@ func TestConfig(t *testing.T) {
 			require.ErrorIs(t, err, tt.wantErr)
 			if tt.wantErr == nil {
 				assert.Equal(t, tt.wantKey, conf.APIKey)
-				assert.False(t, conf.AllowWrites)
+				assert.True(t, conf.AllowWrites)
 			}
 		})
 	}
