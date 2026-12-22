@@ -1,0 +1,20 @@
+services:
+  healthchecks-mcp:
+    image: ghcr.io/gabe565/healthchecks-mcp:latest
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    # See envs.md for all available options.
+    environment:
+      TRANSPORT: http
+      HEALTHCHECKS_API_KEY_FILE: /run/secrets/healthchecks_api_key
+      HTTP_TOKEN_FILE: /run/secrets/http_token
+    secrets:
+      - healthchecks_api_key
+      - http_token
+
+secrets:
+  healthchecks_api_key:
+    file: ./healthchecks_api_key.txt
+  http_token:
+    file: ./http_token.txt
