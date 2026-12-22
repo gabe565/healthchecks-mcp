@@ -67,6 +67,7 @@ The server is configured with environment variables. See [envs.md](envs.md) for 
 | `healthchecks_list_integrations` | List notification integrations.                 | No                |
 | `healthchecks_list_badges`       | List badge URLs.                                | Yes               |
 | `healthchecks_get_status`        | Check that the Healthchecks instance is up.     | Yes               |
+| `healthchecks_get_key_info`      | Show the instance, key and its access.          | Yes               |
 
 With `ALLOW_WRITES=true` and a read-write API key:
 

@@ -61,13 +61,13 @@ func TestRegister(t *testing.T) {
 	}
 
 	readOnly := list(false)
-	assert.Len(t, readOnly, 8)
+	assert.Len(t, readOnly, 9)
 	for name, tool := range readOnly {
 		assert.True(t, tool.Annotations.ReadOnlyHint, name)
 	}
 
 	all := list(true)
-	assert.Len(t, all, 13)
+	assert.Len(t, all, 14)
 	assert.True(t, *all[deleteTool].Annotations.DestructiveHint)
 	assert.False(t, all[deleteTool].Annotations.ReadOnlyHint)
 	for name, tool := range all {
@@ -104,6 +104,15 @@ func TestListChecks(t *testing.T) {
 	text, isErr = call(t, s, "healthchecks_list_checks", `{"statuses": ["bogus"]}`)
 	assert.True(t, isErr)
 	assert.Contains(t, text, ErrInvalidStatus.Error())
+}
+
+func TestGetKeyInfo(t *testing.T) {
+	s := newSession(t, true, func(http.ResponseWriter, *http.Request) {})
+	text, isErr := call(t, s, "healthchecks_get_key_info", `{}`)
+	require.False(t, isErr, text)
+	assert.Contains(t, text, `"access":"read-write"`)
+	assert.Contains(t, text, `"api_key":"***"`)
+	assert.Contains(t, text, `"writes_enabled":true`)
 }
 
 func TestListPings(t *testing.T) {

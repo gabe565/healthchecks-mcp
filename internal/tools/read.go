@@ -80,6 +80,12 @@ type getStatusOut struct {
 	OK bool `json:"ok"`
 }
 
+type getKeyInfoOut struct {
+	healthchecks.KeyInfo
+
+	WritesEnabled bool `json:"writes_enabled" jsonschema:"whether this server exposes tools that change data"`
+}
+
 func (r *Registry) registerRead() {
 	AddRead(r, &mcp.Tool{
 		Name: "healthchecks_list_checks",
@@ -149,6 +155,22 @@ func (r *Registry) registerRead() {
 		}
 		return nil, &getStatusOut{OK: true}, nil
 	})
+
+	AddRead(r, &mcp.Tool{
+		Name: "healthchecks_get_key_info",
+		Description: "Show which Healthchecks instance and API key this server uses, and whether the key is " +
+			"read-write, read-only or invalid. Use this to find out why other tools return 401.",
+	}, r.getKeyInfo)
+}
+
+func (r *Registry) getKeyInfo(
+	ctx context.Context, _ *mcp.CallToolRequest, _ struct{},
+) (*mcp.CallToolResult, *getKeyInfoOut, error) {
+	info, err := r.client.KeyInfo(ctx)
+	if err != nil {
+		return nil, nil, err
+	}
+	return nil, &getKeyInfoOut{KeyInfo: *info, WritesEnabled: r.allowWrites}, nil
 }
 
 func (r *Registry) listChecks(
