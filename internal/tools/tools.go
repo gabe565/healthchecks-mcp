@@ -36,7 +36,7 @@ func Register(s *mcp.Server, client *healthchecks.Client, allowWrites bool, deni
 	// A typo would otherwise leave a tool available that was meant to be hidden.
 	for _, name := range r.denied {
 		if !slices.Contains(r.names, name) {
-			return fmt.Errorf("%w %q, must be one of: %s", ErrUnknownTool, name, strings.Join(r.names, ", "))
+			return fmt.Errorf("%w %q; must be one of: %s", ErrUnknownTool, name, strings.Join(r.names, ", "))
 		}
 	}
 	return nil

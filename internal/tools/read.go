@@ -158,7 +158,7 @@ func (r *Registry) registerRead() {
 
 	AddRead(r, &mcp.Tool{
 		Name: "healthchecks_get_key_info",
-		Description: "Show which Healthchecks instance and API key this server uses, and whether the key is " +
+		Description: "Show which Healthchecks instance and masked API key this server uses, and whether the key is " +
 			"read-write, read-only or invalid. Use this to find out why other tools return 401.",
 	}, r.getKeyInfo)
 }
