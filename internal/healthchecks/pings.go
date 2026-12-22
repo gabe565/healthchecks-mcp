@@ -13,7 +13,7 @@ import (
 const maxPingBody = 64 * 1024
 
 type Ping struct {
-	N          int       `json:"n"                     jsonschema:"ping number, used by healthchecks_get_ping_body"`
+	N          int       `json:"n"                     jsonschema:"ping number, used by get_ping_body"`
 	Type       string    `json:"type"                  jsonschema:"kind of signal, e.g. success, start, fail, log or ign (ignored)"`
 	Date       time.Time `json:"date"`
 	Scheme     string    `json:"scheme"`

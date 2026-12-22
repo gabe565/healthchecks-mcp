@@ -52,31 +52,31 @@ The server is configured with environment variables. See [envs.md](envs.md) for 
 
 - For a self-hosted instance, set `HEALTHCHECKS_URL`.
 - Tools that change data are hidden unless `ALLOW_WRITES=true`.
-- To hide specific tools, set `DENY_TOOLS` to a comma-separated list, e.g. `DENY_TOOLS=healthchecks_delete_check`.
+- To hide specific tools, set `DENY_TOOLS` to a comma-separated list, e.g. `DENY_TOOLS=delete_check`.
 - Claude Code always asks before deleting a check, even if you allowed the tool. Other clients may not.
 
 ## Tools
 
-| Tool                             | Description                                     | Read-only API key |
-|----------------------------------|-------------------------------------------------|-------------------|
-| `healthchecks_list_checks`       | List checks, filtered by tag, slug or status.   | Yes               |
-| `healthchecks_get_check`         | Get all settings for a check.                   | Yes               |
-| `healthchecks_list_pings`        | List a check's pings.                           | No                |
-| `healthchecks_get_ping_body`     | Get the body logged with a ping.                | No                |
-| `healthchecks_list_flips`        | List a check's status changes.                  | Yes               |
-| `healthchecks_list_integrations` | List notification integrations.                 | No                |
-| `healthchecks_list_badges`       | List badge URLs.                                | Yes               |
-| `healthchecks_get_status`        | Check that the Healthchecks instance is up.     | Yes               |
-| `healthchecks_get_key_info`      | Show the instance, API key and access level.    | Yes               |
+| Tool                  | Description                                   | Read-only API key |
+|-----------------------|-----------------------------------------------|-------------------|
+| `list_checks`         | List checks, filtered by tag, slug or status. | Yes               |
+| `get_check`           | Get all settings for a check.                 | Yes               |
+| `list_pings`          | List a check's pings.                         | No                |
+| `get_ping_body`       | Get the body logged with a ping.              | No                |
+| `list_flips`          | List a check's status changes.                | Yes               |
+| `list_integrations`   | List notification integrations.               | No                |
+| `list_badges`         | List badge URLs.                              | Yes               |
+| `get_instance_status` | Check that the Healthchecks instance is up.   | Yes               |
+| `get_key_info`        | Show the instance, API key and access level.  | Yes               |
 
 With `ALLOW_WRITES=true` and a read-write API key:
 
-| Tool                        | Description                                   |
-|-----------------------------|-----------------------------------------------|
-| `healthchecks_create_check` | Create a check, or update one that matches.   |
-| `healthchecks_update_check` | Update a check's settings.                    |
-| `healthchecks_pause_check`  | Pause a check.                                |
-| `healthchecks_resume_check` | Resume a paused check.                        |
-| `healthchecks_delete_check` | Permanently delete a check.                   |
+| Tool           | Description                                 |
+|----------------|---------------------------------------------|
+| `create_check` | Create a check, or update one that matches. |
+| `update_check` | Update a check's settings.                  |
+| `pause_check`  | Pause a check.                              |
+| `resume_check` | Resume a paused check.                      |
+| `delete_check` | Permanently delete a check.                 |
 
-Unlike the API, `healthchecks_create_check` assigns every integration to new checks by default, so they send alerts on failure. When `unique` is set, integrations are left alone unless `channels` is given.
+Unlike the API, `create_check` assigns every integration to new checks by default, so they send alerts on failure. When `unique` is set, integrations are left alone unless `channels` is given.

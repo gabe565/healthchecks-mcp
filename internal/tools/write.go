@@ -25,7 +25,7 @@ type updateCheckIn struct {
 
 func (r *Registry) registerWrite() {
 	AddWrite(r, &mcp.Tool{
-		Name: "healthchecks_create_check",
+		Name: "create_check",
 		Description: "Create a check, and get the URL its job should ping. Set timeout for a job that runs at a " +
 			"regular interval, or schedule and tz for a cron or OnCalendar job. All integrations are notified " +
 			"unless channels is set. If unique is set, a matching check is updated instead, and channels isn't " +
@@ -33,27 +33,27 @@ func (r *Registry) registerWrite() {
 	}, true, r.createCheck)
 
 	AddWrite(r, &mcp.Tool{
-		Name: "healthchecks_update_check",
+		Name: "update_check",
 		Description: "Change settings of a check. Settings that aren't given stay the same. tags and channels replace " +
 			"the current values instead of adding to them.",
 	}, true, r.updateCheck)
 
 	AddWrite(r, &mcp.Tool{
-		Name: "healthchecks_pause_check",
+		Name: "pause_check",
 		Description: "Pause a check. It won't alert until it is resumed, or until its next ping if manual_resume " +
 			"is off.",
 	}, false, r.checkAction(r.client.PauseCheck))
 
 	AddWrite(r, &mcp.Tool{
-		Name:        "healthchecks_resume_check",
+		Name:        "resume_check",
 		Description: "Resume a paused check. Its status becomes new until its next ping. Fails if it isn't paused.",
 	}, false, r.checkAction(r.client.ResumeCheck))
 
 	AddWrite(r, &mcp.Tool{
 		Meta: requireApproval(),
-		Name: "healthchecks_delete_check",
+		Name: "delete_check",
 		Description: "Permanently delete a check, along with its history and ping URL. This can't be undone, so " +
-			"confirm with the user first. To stop alerts temporarily, use healthchecks_pause_check.",
+			"confirm with the user first. To stop alerts temporarily, use pause_check.",
 	}, true, r.checkAction(r.client.DeleteCheck))
 }
 

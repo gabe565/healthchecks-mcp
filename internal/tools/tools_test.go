@@ -15,7 +15,7 @@ import (
 
 const (
 	testUUID   = "31365bce-8da9-4729-8ff3-aaa71d56b712"
-	createTool = "healthchecks_create_check"
+	createTool = "create_check"
 )
 
 // newSession connects an MCP client to the tools, with h acting as the Healthchecks API.
@@ -49,7 +49,7 @@ func call(t *testing.T, s *mcp.ClientSession, name, args string) (string, bool) 
 }
 
 func TestRegister(t *testing.T) {
-	const deleteTool = "healthchecks_delete_check"
+	const deleteTool = "delete_check"
 	list := func(allowWrites bool, denied ...string) map[string]*mcp.Tool {
 		res, err := newSession(t, allowWrites, nil, denied...).ListTools(t.Context(), nil)
 		require.NoError(t, err)
@@ -75,7 +75,7 @@ func TestRegister(t *testing.T) {
 		assert.Equal(t, want, tool.Meta["anthropic/requiresUserInteraction"] == true, name)
 	}
 
-	denied := list(true, " "+deleteTool, "healthchecks_get_status", "")
+	denied := list(true, " "+deleteTool, "get_instance_status", "")
 	assert.Len(t, denied, len(all)-2)
 	assert.NotContains(t, denied, deleteTool)
 	assert.Len(t, list(false, deleteTool), len(readOnly), "denying a disabled write tool is allowed")
@@ -93,7 +93,7 @@ func TestListChecks(t *testing.T) {
 		]}`))
 	})
 
-	text, isErr := call(t, s, "healthchecks_list_checks", `{"statuses": ["down"]}`)
+	text, isErr := call(t, s, "list_checks", `{"statuses": ["down"]}`)
 	require.False(t, isErr, text)
 	assert.NotContains(t, text, `"desc"`)
 	var out listChecksOut
@@ -101,14 +101,14 @@ func TestListChecks(t *testing.T) {
 	require.Len(t, out.Checks, 1)
 	assert.Equal(t, "b", out.Checks[0].Name)
 
-	text, isErr = call(t, s, "healthchecks_list_checks", `{"statuses": ["bogus"]}`)
+	text, isErr = call(t, s, "list_checks", `{"statuses": ["bogus"]}`)
 	assert.True(t, isErr)
 	assert.Contains(t, text, ErrInvalidStatus.Error())
 }
 
 func TestGetKeyInfo(t *testing.T) {
 	s := newSession(t, true, func(http.ResponseWriter, *http.Request) {})
-	text, isErr := call(t, s, "healthchecks_get_key_info", `{}`)
+	text, isErr := call(t, s, "get_key_info", `{}`)
 	require.False(t, isErr, text)
 	assert.Contains(t, text, `"access":"read-write"`)
 	assert.Contains(t, text, `"api_key":"***"`)
@@ -124,7 +124,7 @@ func TestListPings(t *testing.T) {
 		]}`))
 	})
 
-	text, isErr := call(t, s, "healthchecks_list_pings", `{"check": "`+testUUID+`", "type": "fail", "limit": 1}`)
+	text, isErr := call(t, s, "list_pings", `{"check": "`+testUUID+`", "type": "fail", "limit": 1}`)
 	require.False(t, isErr, text)
 	var out listPingsOut
 	require.NoError(t, json.Unmarshal([]byte(text), &out))
@@ -167,13 +167,13 @@ func TestWrites(t *testing.T) {
 		},
 		{
 			name:     "update only sends given fields",
-			tool:     "healthchecks_update_check",
+			tool:     "update_check",
 			args:     `{"check": "` + testUUID + `", "desc": "", "manual_resume": false}`,
 			wantBody: `{"desc": "", "manual_resume": false}`,
 		},
 		{
 			name:    "update with no fields",
-			tool:    "healthchecks_update_check",
+			tool:    "update_check",
 			args:    `{"check": "` + testUUID + `"}`,
 			wantErr: ErrNothingToUpdate,
 		},

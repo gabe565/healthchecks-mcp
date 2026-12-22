@@ -19,7 +19,7 @@ type Config struct {
 
 	// Expose tools that create, change or delete checks. Needs a read-write API key.
 	AllowWrites bool `env:"ALLOW_WRITES" envDefault:"false"`
-	// Tools to hide, e.g. healthchecks_delete_check. The server won't start if a name is unknown.
+	// Tools to hide, e.g. delete_check. The server won't start if a name is unknown.
 	DenyTools []string `env:"DENY_TOOLS"`
 
 	// MCP transport (one of stdio, http).

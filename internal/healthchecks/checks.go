@@ -67,7 +67,7 @@ type CheckParams struct {
 	Grace             *int    `json:"grace,omitempty"               jsonschema:"how long to wait after a missed ping before alerting, in seconds, 60 to 31536000"`
 	ManualResume      *bool   `json:"manual_resume,omitempty"       jsonschema:"ignore pings while paused instead of resuming automatically"`
 	Methods           *string `json:"methods,omitempty"             jsonschema:"allowed ping methods: POST, or empty to allow HEAD, GET and POST"`
-	Channels          *string `json:"channels,omitempty"            jsonschema:"integrations to notify, as comma-separated ids or exact names from healthchecks_list_integrations. * assigns all and an empty string assigns none"`
+	Channels          *string `json:"channels,omitempty"            jsonschema:"integrations to notify, as comma-separated ids or exact names from list_integrations. * assigns all and an empty string assigns none"`
 	StartKeywords     *string `json:"start_kw,omitempty"            jsonschema:"comma-separated, case-sensitive keywords that mark a ping as a start signal"`
 	SuccessKeywords   *string `json:"success_kw,omitempty"          jsonschema:"comma-separated, case-sensitive keywords that mark a ping as a success"`
 	FailureKeywords   *string `json:"failure_kw,omitempty"          jsonschema:"comma-separated, case-sensitive keywords that mark a ping as a failure"`

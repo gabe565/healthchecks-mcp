@@ -20,12 +20,12 @@ var (
 )
 
 type checkIn struct {
-	Check string `json:"check" jsonschema:"check uuid from healthchecks_list_checks"`
+	Check string `json:"check" jsonschema:"check uuid from list_checks"`
 }
 
 // checkAnyIn is used by endpoints that also work with read-only API keys.
 type checkAnyIn struct {
-	Check string `json:"check" jsonschema:"check uuid or unique_key from healthchecks_list_checks"`
+	Check string `json:"check" jsonschema:"check uuid or unique_key from list_checks"`
 }
 
 type listChecksIn struct {
@@ -53,7 +53,7 @@ type listPingsOut struct {
 type getPingBodyIn struct {
 	checkIn
 
-	N int `json:"n" jsonschema:"ping number from healthchecks_list_pings"`
+	N int `json:"n" jsonschema:"ping number from list_pings"`
 }
 
 type listFlipsIn struct {
@@ -88,13 +88,13 @@ type getKeyInfoOut struct {
 
 func (r *Registry) registerRead() {
 	AddRead(r, &mcp.Tool{
-		Name: "healthchecks_list_checks",
+		Name: "list_checks",
 		Description: "List the project's checks with their status, schedule, and last and next ping. " +
-			"Use healthchecks_get_check for a check's description and other settings.",
+			"Use get_check for a check's description and other settings.",
 	}, r.listChecks)
 
 	AddRead(r, &mcp.Tool{
-		Name:        "healthchecks_get_check",
+		Name:        "get_check",
 		Description: "Get every setting of a check, along with its status.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in checkAnyIn) (*mcp.CallToolResult, *healthchecks.Check, error) {
 		out, err := r.client.GetCheck(ctx, in.Check)
@@ -102,13 +102,13 @@ func (r *Registry) registerRead() {
 	})
 
 	AddRead(r, &mcp.Tool{
-		Name: "healthchecks_list_pings",
+		Name: "list_pings",
 		Description: "List the pings a check received, newest first. Healthchecks only keeps the most recent " +
 			"pings. Needs a read-write API key.",
 	}, r.listPings)
 
 	AddRead(r, &mcp.Tool{
-		Name: "healthchecks_get_ping_body",
+		Name: "get_ping_body",
 		Description: "Get the body logged with a ping, which is usually the job's output. Useful for finding out why " +
 			"a job failed. Only pings with a body_url have one. Needs a read-write API key.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, in getPingBodyIn) (*mcp.CallToolResult, *healthchecks.PingBody, error) {
@@ -117,13 +117,13 @@ func (r *Registry) registerRead() {
 	})
 
 	AddRead(r, &mcp.Tool{
-		Name: "healthchecks_list_flips",
+		Name: "list_flips",
 		Description: "List when a check's status changed. Healthchecks keeps the current month and the two before " +
 			"it. Returns all available flips unless filtered.",
 	}, r.listFlips)
 
 	AddRead(r, &mcp.Tool{
-		Name: "healthchecks_list_integrations",
+		Name: "list_integrations",
 		Description: "List the project's integrations (notification methods), whose ids can be assigned to checks " +
 			"as channels. Needs a read-write API key.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, *listIntegrationsOut, error) {
@@ -135,7 +135,7 @@ func (r *Registry) registerRead() {
 	})
 
 	AddRead(r, &mcp.Tool{
-		Name:        "healthchecks_list_badges",
+		Name:        "list_badges",
 		Description: "List status badge URLs for each tag in the project.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, *listBadgesOut, error) {
 		badges, err := r.client.ListBadges(ctx)
@@ -146,7 +146,7 @@ func (r *Registry) registerRead() {
 	})
 
 	AddRead(r, &mcp.Tool{
-		Name: "healthchecks_get_status",
+		Name: "get_instance_status",
 		Description: "Check that the Healthchecks instance itself is reachable and its database works. This doesn't " +
 			"test the API key or report on any checks.",
 	}, func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, *getStatusOut, error) {
@@ -157,7 +157,7 @@ func (r *Registry) registerRead() {
 	})
 
 	AddRead(r, &mcp.Tool{
-		Name: "healthchecks_get_key_info",
+		Name: "get_key_info",
 		Description: "Show which Healthchecks instance and masked API key this server uses, and whether the key is " +
 			"read-write, read-only or invalid. Use this to find out why other tools return 401.",
 	}, r.getKeyInfo)
