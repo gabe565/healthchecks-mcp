@@ -12,13 +12,13 @@ Create an API key in your project's settings. API keys only have access to one p
 
 ```shell
 go install gabe565.com/healthchecks-mcp@latest
-claude mcp add healthchecks -e HEALTHCHECKS_API_KEY=your-api-key -- healthchecks-mcp
+claude mcp add --scope user healthchecks -e HEALTHCHECKS_API_KEY=your-api-key -- healthchecks-mcp
 ```
 
 ### Docker (stdio)
 
 ```shell
-claude mcp add healthchecks -e HEALTHCHECKS_API_KEY=your-api-key -- \
+claude mcp add --scope user healthchecks -e HEALTHCHECKS_API_KEY=your-api-key -- \
   docker run --rm -i -e HEALTHCHECKS_API_KEY ghcr.io/gabe565/healthchecks-mcp
 ```
 
@@ -30,7 +30,7 @@ This repo includes a [`compose.yaml`](compose.yaml) that reads the API key from 
 curl -O https://raw.githubusercontent.com/gabe565/healthchecks-mcp/main/compose.yaml
 docker compose up -d
 
-claude mcp add --transport http healthchecks http://localhost:8080/mcp \
+claude mcp add --scope user --transport http healthchecks http://localhost:8080/mcp \
   --header "Authorization: Bearer your-http-token"
 ```
 
